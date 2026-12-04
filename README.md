@@ -1,46 +1,44 @@
-# Python Network Connectivity Checker
+# Network Connectivity Checker
 
-## About
-This project is a simple Python command-line tool designed to check network connectivity and DNS resolution.
+A small, beginner-friendly command-line tool that checks whether a hostname resolves through DNS and whether it responds to a single ping. It uses only the Python standard library.
 
-## Features
-- Checks DNS hostname resolution.
-- Tests network reachability using ping.
-- Supports custom ping timeouts.
-- Provides clear success and error messages.
-- Includes automated unit tests.
+## Requirements
 
-## Technologies
-- Python
-- Socket
-- Subprocess
-- Unittest
+- Python 3.9 or newer
+- The operating system's `ping` command available on `PATH`
 
-## Installation
-1. Download or clone this repository.
-2. Make sure Python 3.9 or newer is installed.
-3. Open the project folder in your terminal.
+## Run it
 
-## Usage
+From this directory:
 
 ```bash
 python main.py example.com
 ```
 
-To set a custom timeout:
+Set a custom ping timeout (in seconds):
 
 ```bash
 python main.py example.com --timeout 5
 ```
 
-## Run Tests
+The program prints separate DNS and ping results. It exits with status `0` when both checks pass, `1` when a check fails, and `2` for invalid host input. A failed ping does not necessarily mean DNS is broken: some networks block ICMP traffic.
+
+## Run the tests
 
 ```bash
 python -m unittest -v
 ```
 
-## Purpose
-This project demonstrates basic Python programming, network troubleshooting, error handling, and software testing.
+The tests mock DNS and ping calls, so they do not need an internet connection.
 
-## License
-MIT License.
+## What this project demonstrates
+
+- DNS hostname resolution with `socket`
+- Safe subprocess execution without `shell=True`
+- Cross-platform ping command selection
+- Timeouts and clear error handling
+- Automated tests with `unittest` and mocks
+
+## Contribution note
+
+This is an added example project prepared as a local modification of the upstream beginner-project collection. It has not been submitted to or accepted by the upstream maintainers.
